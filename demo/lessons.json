@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ferry.cutoff",
+    "topic": "Ferry operations",
+    "title": "Make the last crossing",
+    "source": "Fictional Blue Island handbook · §1",
+    "passage": "Boarding closes ten minutes before departure. A passenger reaching the gate exactly at closing time may board.",
+    "recall": "What is the cutoff, and is the boundary inclusive?",
+    "task": "The ferry sails at 17:40. Jo arrives at 17:30 and Lin at 17:31. Who can board? Justify each decision.",
+    "answer": "The gate closes at 17:30. Jo is on time because equality counts. Lin is a minute late."
+  },
+  {
+    "id": "ferry.capacity",
+    "topic": "Ferry operations",
+    "title": "Count the available seats",
+    "source": "Fictional Blue Island handbook · §2",
+    "passage": "Reserve two seats for crew on every crossing. Each bicycle takes one additional passenger seat.",
+    "recall": "Which two deductions affect passenger capacity?",
+    "task": "A 20-seat boat carries 16 passengers and two bicycles. Can another passenger board?",
+    "answer": "No. After two crew seats and two bicycle spaces, only 16 seats remain."
+  }
+]

@@ -1,40 +1,27 @@
 # Learning workspace
 
-Start with [Rust ownership in three sessions](courses/rust/chapter-04/00-start.md). The first goal is to predict what happens to a moved String, explain why and fix a program that uses the old binding.
+Turn a passage into something you can do. Fork this project to adapt the method or try the included practice app with invented data.
 
-| I want to… | Where to go |
-|---|---|
-| Continue on another device | [Device setup and sync test](docs/devices.md) |
-| Set up the reader on WSL2 | [First run](docs/setup.md) |
-| Trace a reading passage to a practical exercise | [Study workflow](docs/workflow.md) |
-| Find the owner and location of each record | [Storage and recovery](docs/storage.md) |
-| Find app repositories, tested revisions and path defaults | [Workspace catalog](workspace.toml) |
-| Check the results from the fork | [Chapter 4 trial](docs/trial.md) |
+## Try a five-minute lesson
 
-## Architecture
+Run `python3 app/server.py` with Python 3.11+ and open [the practice desk](http://127.0.0.1:8765). No account, external service or dependencies are needed. Read one rule about an imaginary ferry, paraphrase it, answer from memory and apply it to a new case. Check your reasoning and set a return date. Refresh to see the saved attempt.
 
-```mermaid
-flowchart TD
-  G["This repository • guides, catalog and reusable course materials"] -->|select a chapter| F["Foliole"]
-  W["External books, articles and documentation"] -->|import| F
-  F <-->|Foliole LAN sync| B["Foliole on another device"]
-  F -->|topics, extracts, cards and scheduling| D[("Foliole SQLite")]
-  F -->|attachments| A["Local assets"]
-  F -->|export| M["Markdown mirror"]
-  G -->|exercise link| R["Rustlings and Rust compiler"]
-  R -->|local attempts| P["Practice files and test results"]
-  P -->|manual study note| F
-  M -.->|planned read access| S["Strata • proposed Rust companion"]
-  P -.->|planned assessment| S
-  S -.-> T[("Proposed Strata SQLite")]
+[Study process](docs/process.md) · [Architecture and data ownership](docs/architecture.md) · [Optional Rust and Foliole walkthrough](FOLIOLE.md)
+
+## Make it yours
+
+A public fork works for improving this method and sharing fictional lessons. GitHub [keeps forks of public projects public](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks). For personal work create a separate **empty private** repository, then use a fresh clone. Replace YOUR_NAME and verify the destination before adding personal data.
+
+```bash
+git clone --single-branch https://github.com/diegoami/learning_workspace.git my-lab
+cd my-lab
+git remote rename origin upstream
+git remote set-url --push upstream DISABLED
+git remote add origin https://github.com/YOUR_NAME/my-lab.git
+git config remote.pushDefault origin
+git push -u origin main
 ```
 
-**Git tracks the system design and reusable lessons.** Foliole sync groups carry personal study data between paired devices. Keep private code and backups separate from this public repository. Foliole runs independently of this checkout. The catalog links to separate repositories so you can upgrade one app without moving any study data.
+Copy demo/lessons.json to personal/lessons.json in the private copy and adapt it. The public ignore rules exclude personal/ as a precaution. Remove that one exclusion **only in the private copy** and run `python3 app/server.py --personal`. Commit lessons and individual learning records selectively. See [the update procedure](docs/architecture.md) before merging template changes.
 
-## Add a subject
-
-1. Add a guide under `courses/<subject>/` with a concrete outcome, reading links, recall prompts and a task that demonstrates the skill.
-2. Add a course entry in `workspace.toml`. Use stable concept IDs and public source URLs. Include redistribution terms for any copied materials.
-3. Run `python3 workspace.py check`. Review staged files for private notes, credentials and restricted content before pushing.
-
-The [Rust Book](https://github.com/rust-lang/book) excerpts and diagrams are adapted under the [included MIT license](courses/rust/chapter-04/LICENSE-MIT). Each section links to its source. Other applications retain their own licenses.
+The original Rust chapter is a reusable licensed example. No study history is bundled. Foliole is an optional reading tool. The practice app works independently.
