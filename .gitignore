@@ -1,0 +1,27 @@
+# Personal configuration and local state
+.env*
+.local/
+local.toml
+*.db*
+*.sqlite*
+*.sql
+*.bak
+*.log
+*.key
+*.pem
+*.zip
+*.tar*
+**/Assets/
+**/Mirror/
+**/Backups/
+**/Data/
+**/Import/
+**/foliole-library/
+**/foliole-sandbox/
+**/attempts/
+**/private/
+**/resources/
+**/target/
+**/node_modules/
+__pycache__/
+.DS_Store

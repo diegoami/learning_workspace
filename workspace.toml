@@ -1,0 +1,43 @@
+# Paths are proposed defaults inside the WSL Linux filesystem. See docs/storage.md.
+[apps.foliole]
+status = "tested"
+repo = "https://github.com/diegoami/foliole"
+upstream = "https://github.com/campfirium/foliole"
+branch = "dev"
+tested_commit = "6bc04e10a3adb255147ef18780b1d60528fe9203"
+path = "~/development/foliole"
+
+[apps.rustlings]
+status = "exercise-tested"
+repo = "https://github.com/rust-lang/rustlings"
+path = "~/development/rustlings"
+
+[apps.rust]
+status = "tested"
+url = "https://rustup.rs/"
+tools = ["rustc", "cargo"]
+
+[apps.strata]
+status = "planned"
+path = "~/development/strata"
+
+[storage]
+study = "~/learning/foliole-library"
+sandbox = "~/learning/foliole-sandbox"
+sources = "~/learning/resources"
+attempts = "~/learning/attempts"
+strata = "~/learning/strata/strata.db"
+backups = "~/learning-backups"
+
+[courses.rust_ownership]
+guide = "courses/rust/chapter-04/00-start.md"
+source = "https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html"
+exercise = "https://github.com/rust-lang/rustlings/blob/main/exercises/06_move_semantics/move_semantics1.rs"
+concepts = ["rust.ownership.move", "rust.borrowing.mutable", "rust.slices"]
+
+[sharing]
+public_repo = "https://github.com/diegoami/learning_workspace"
+study = "Foliole sync group on a trusted LAN"
+remote = "Optional WebDAV for one Mac and one Android phone"
+attempts = "Separate private Git repository, user configured"
+guide = "docs/devices.md"
