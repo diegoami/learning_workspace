@@ -1,10 +1,14 @@
 # Learning workspace
 
+## Kindle highlights
+
+Run `python3 app/server.py` and open the printed address. Choose **Kindle highlights** to [import a book, review draft questions and return to the original passage](SOURCES.md). Approved cards and ratings stay in ignored local SQLite storage.
+
 Turn a passage into something you can do. Fork this project to adapt the method or try the included practice app with invented data.
 
 ## Try a five-minute lesson
 
-Run `python3 app/server.py` with Python 3.11+ and open [the practice desk](http://127.0.0.1:8765). No account, external service or dependencies are needed. Read one rule about an imaginary ferry, paraphrase it, answer from memory and apply it to a new case. Check your reasoning and set a return date. Refresh to see the saved attempt.
+Run `python3 app/server.py` with Python 3.11+ and open the printed address. No account, external service or dependencies are needed. Read one rule about an imaginary ferry, paraphrase it, answer from memory and apply it to a new case. Check your reasoning and set a return date. Refresh to see the saved attempt.
 
 [Study process](docs/process.md) · [Architecture and data ownership](docs/architecture.md) · [Optional Rust and Foliole walkthrough](FOLIOLE.md)
 

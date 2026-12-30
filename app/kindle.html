@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kindle · Reading desk</title>
+<link rel="stylesheet" href="/kindle.css">
+<header><strong id="name">Reading desk</strong><a href="/practice">Practice desk ↗</a></header>
+<nav><button id="sources">Import</button><button id="library">Review</button></nav>
+<p id="status" role="status"></p>
+<main>
+<section id="importer">
+<small>Kindle notebook</small>
+<h1>Learn from your highlights</h1>
+<p>Choose one book in <a href="https://read.amazon.com/notebook" target="_blank" rel="noreferrer">Kindle Notebook ↗</a>. Copy its highlights with their location headings, then check the questions before saving.</p>
+<form id="source">
+<label>Book title and edition<input name="title" required></label>
+<label>Author or authors<input name="author"></label>
+<label>Notebook or book link<input name="url" type="url" placeholder="https://read.amazon.com/notebook"></label>
+<label>Highlights<textarea name="text" required rows="7" placeholder="Aqua Markierung | Stelle: 813"></textarea></label>
+<div class="row"><button>Preview questions →</button><button id="example" class="light" type="button">Try an example</button></div>
+</form>
+<label>Or load a text file or prepared question JSON<input id="file" type="file" accept=".txt,.json"></label>
+<p class="hint">Only approved questions are stored in the local database. No Amazon credentials or external AI service are used.</p>
+</section>
+<section hidden id="inbox">
+<small>Review inbox</small><h1 id="summary"></h1>
+<p>Check each proposed question. For a fill-in-the-blank card, select words in the highlighted passage and choose <b>Hide selection</b>.</p>
+<p id="warnings"></p><div id="drafts"></div>
+<div class="row sticky"><button id="approve">Save selected</button><button class="light" id="back">Back to import</button></div>
+</section>
+<section hidden id="review">
+<small id="count"></small><h1 id="prompt"></h1>
+<button id="reveal">Reveal answer</button>
+<section hidden id="solution"><article id="answer"></article>
+<p>How well did you remember?</p><div id="ratings" class="row"></div></section>
+<details id="context"><summary id="location"></summary><h2 id="title"></h2>
+<p id="author"></p><blockquote id="quote"></blockquote><p class="hint">Use the book and location above if Kindle opens the full notebook.</p><p id="note"></p>
+<div id="links"></div></details>
+<div class="row"><button class="light" id="prev">← Previous</button><button class="light" id="next">Next →</button></div>
+</section>
+</main>
+<template id="draft"><article>
+<label class="row"><input type="checkbox" checked><strong></strong></label>
+<blockquote></blockquote><p class="note"></p>
+<button type="button" class="light">Hide selection</button>
+<label>Question<textarea name="prompt" placeholder="Add a specific cue for this highlight" rows="2"></textarea></label>
+<label>Answer<textarea name="answer" rows="2"></textarea></label>
+<details><summary>Source links</summary>
+<label>Direct link to the passage, if available<input type="url" name="direct"></label>
+<label>Related reading<input type="url" name="related"></label></details>
+</article></template>
+<script src="/kindle.js"></script>
+</html>
