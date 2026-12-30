@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Reading desk</title
+  ><link rel="stylesheet" href="style.css" />
+  <header>
+    <strong id="name">Reading desk</strong><small id="count"></small>
+  </header>
+  <nav>
+    <button data-tab="Sources">Sources</button
+    ><button data-tab="Queue">Queue</button
+    ><button data-tab="Inbox">Inbox</button
+    ><button data-tab="Practice">Practice</button
+    ><button data-tab="Progress">Progress</button>
+  </nav>
+  <p id="status" role="status"></p>
+  <main>
+    <section id="Sources">
+      <small>01 / Capture</small>
+      <h1>What caught your attention?</h1>
+      <p>
+        Paste Kindle highlights with location headings, or separate your own
+        notes with blank lines.
+      </p>
+      <form id="source">
+        <label
+          >Book or source<input
+            required
+            name="title"
+            placeholder="Book title and edition"
+        /></label>
+        <label
+          >Source link (optional)<input
+            type="url"
+            name="url"
+            placeholder="https://"
+        /></label>
+        <label
+          >Highlights<textarea
+            required
+            rows="6"
+            name="text"
+            placeholder="Pink Markierung | Stelle: 1.195"
+          ></textarea>
+        </label>
+        <div class="row">
+          <button>Preview</button
+          ><button type="button" class="light" id="example">
+            Try an example
+          </button>
+        </div>
+      </form>
+      <label
+        >Or choose a Kindle text file or previous question JSON<input
+          type="file"
+          id="file"
+          accept=".txt,.json"
+      /></label>
+      <section id="preview" hidden>
+        <h2 id="summary"></h2>
+        <ol id="list"></ol>
+        <p>
+          Submitting saves these sources, including skipped items, to this study
+          database. Duplicate highlights retain earlier decisions.
+        </p>
+        <label id="consent" hidden
+          ><input type="checkbox" id="ai" /><span id="provider"></span
+        ></label>
+        <p id="manual"></p>
+        <button id="submit">Send to Inbox</button>
+      </section>
+    </section>
+    <section hidden id="Queue">
+      <small>02 / Processing</small>
+      <h1>Source queue</h1>
+      <p id="stats"></p>
+      <div id="jobs"></div>
+    </section>
+    <section hidden id="Inbox">
+      <small>03 / Curate</small>
+      <h1>What did you want to remember?</h1>
+      <p>
+        Pick an interpretation or adjust the draft. Only accepted cards enter
+        practice.
+      </p>
+      <div id="drafts"></div>
+      <div class="sticky">
+        <button id="batch">Accept all complete drafts</button>
+      </div>
+    </section>
+    <section hidden id="Practice">
+      <small>04 / Recall</small>
+      <div id="study"></div>
+    </section>
+    <section hidden id="Progress">
+      <small>05 / Schedule</small>
+      <h1>Progress</h1>
+      <div id="progress"></div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</html>

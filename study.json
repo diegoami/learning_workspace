@@ -1,4 +1,23 @@
 {
   "name": "Learning workspace",
-  "home": "practice"
+  "home": "practice",
+  "example": {
+    "title": "Kitchen notebook",
+    "text": "Use two parts water to one part rice."
+  },
+  "rules": [
+    {
+      "match": "two parts water",
+      "cards": [
+        {
+          "kind": "Recipe",
+          "prompt": "How much water for a cup of this rice?",
+          "answer": "Two cups of water.",
+          "why": "Keep the same ratio when scaling this recipe.",
+          "hook": "Double the rice measure for water.",
+          "practice": "Scale to one and a half cups of rice."
+        }
+      ]
+    }
+  ]
 }

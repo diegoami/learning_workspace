@@ -1,0 +1,17 @@
+{
+  "name": "learning-workspace",
+  "private": true,
+  "scripts": {
+    "start": "npm run build && node backend/local.mjs",
+    "build": "node build.mjs",
+    "test": "node --test backend/*.test.mjs",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "esbuild": "^0.27.7",
+    "ts-fsrs": "6.0.1"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}
