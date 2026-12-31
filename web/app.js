@@ -153,7 +153,7 @@ function inbox() {
       add(
         a,
         "p",
-        "Model unavailable or invalid response. Edit here or retry in Queue.",
+        (r.failure || "Generation failed.") + " Edit here or retry in Queue.",
       );
     const d = edits.get(r.id) || {
       id: r.id,
@@ -229,11 +229,12 @@ function queue() {
   $("stats").textContent =
     state.items.filter((r) => r.status === "queued").length +
     " queued · " +
-    state.items.filter(pending).length +
-    " ready to review";
+    state.items.filter(r => r.status === "failed").length +
+    " failed · " + state.items.filter(r => r.status === "pending").length + " pending";
   for (const r of state.items) {
     const a = add(box, "article", "");
     add(a, "small", r.status);
+    if (r.status === "failed" && r.failure) add(a, "p", r.failure);
     context(a, r);
     if (r.status === "skipped")
       add(a, "button", "Restore", () =>

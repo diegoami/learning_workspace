@@ -89,6 +89,28 @@ export async function infer(s, ask) {
   );
   return result.cards.map(card);
 }
+// Do not persist provider responses, prompts or raw exception messages.
+export function failureReason(error) {
+  const code = /^Model unavailable, HTTP (\d{3})$/.exec(error?.message)?.[1];
+  if (code) {
+    const hint = {
+      400: "Check the model and request settings.",
+      401: "Check the provider API key.",
+      402: "Check the provider balance and spending limits.",
+      403: "Check provider access and data policies.",
+      404: "Check model availability and routing settings.",
+      429: "Rate limited. Wait before retrying.",
+    }[code] || "Check the provider and retry later.";
+    return "Model request failed (HTTP " + code + "). " + hint;
+  }
+  if (error?.name === "TimeoutError") return "The model timed out.";
+  if (error?.message === "output truncated") return "Model output was truncated.";
+  if (error instanceof SyntaxError) return "The model returned invalid JSON.";
+  if (error?.message === "Invalid input") return "The card format was incomplete.";
+  if (error instanceof TypeError) return "Model connection or response error.";
+  return "Could not process this item. Check provider configuration.";
+}
+
 export async function processQueue(env, ask) {
   const db = env.DB;
   const lease = Date.now() + 150000;
@@ -109,12 +131,13 @@ export async function processQueue(env, ask) {
       )
       .bind(JSON.stringify(choices), row.id, lease)
       .run();
-  } catch {
+    return true;
+  } catch (error) {
     await db
       .prepare(
-        "UPDATE items SET status='failed',lease=0 WHERE id=? AND lease=?",
+        "UPDATE items SET status='failed',source=json_set(source,'$.failure',?),lease=0 WHERE id=? AND lease=?",
       )
-      .bind(row.id, lease)
+      .bind(failureReason(error), row.id, lease)
       .run();
   }
 }
@@ -184,7 +207,7 @@ export async function api(env, data) {
     check(enabled);
     config(env);
     await stmt(
-      "UPDATE items SET status='queued' WHERE id=? AND status IN ('failed','pending')",
+      "UPDATE items SET status='queued',source=json_remove(source,'$.failure') WHERE id=? AND status IN ('failed','pending')",
       data.id,
     ).run();
     return { queued: true };

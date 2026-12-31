@@ -79,3 +79,50 @@ test("Hosted desk requires an owner session and same-origin requests", async () 
   const gate = await worker.fetch(new Request(origin+"/study/"),env)
   assert.match(await gate.text(),/Sign in with GitHub/)
 })
+
+test("Only safe failure reasons survive a provider error", async () => {
+  const e = {...localEnv(), LLM_PROVIDER:"openrouter", OPENROUTER_API_KEY:"fake"};
+  await api(e,{action:"import", rows, ai:true});
+  await processQueue(e, async()=>{ throw Error("Model unavailable, HTTP 402") });
+  await processQueue(e, async()=>{ throw Error("sensitive content") });
+  const [a,b]=(await state(e)).items;
+  assert.match(a.failure,/402/);
+  assert.doesNotMatch(b.failure,/sensitive/);
+  await api(e,{action:"retry",id:a.id});
+  assert.equal((await state(e)).items[0].failure,undefined);
+});
+
+test("Provider never follows redirects and rejects the redirect response",async()=>{
+  const {createChat}=await import("./provider.mjs");
+  const chat=createChat({provider:"openrouter",key:"test",url:"https://example.com"},async (url,options)=>{
+    assert.equal(options.redirect,"manual");
+    return new Response(null,{status:302,headers:{Location:"https://example.org"}});
+  });
+  await assert.rejects(chat([]),/HTTP 302/);
+});
+test("OAuth accepts either configured secret name",async()=>{
+  const {default: worker}=await import("./worker.mjs");
+  for(const name of ["GITHUB_SECRET_ID","GITHUB_CLIENT_SECRET"]){
+    const res=await worker.fetch(new Request("https://desk.example/login?study=1&challenge="+"a".repeat(64)),{GITHUB_CLIENT_ID:"test",[name]:"test"});
+    assert.equal(new URL(res.headers.get("location")).hostname,"github.com");
+  }
+});
+
+test("Hosted batches stop on failure and leave the rest queued", async t => {
+  const {default: worker}=await import("./worker.mjs");
+  const e={...localEnv(),LLM_PROVIDER:"openrouter",OPENROUTER_API_KEY:"fake"};
+  const inputs=Array.from({length:9},(_,i)=>({title:"Example",text:"Lesson "+i}));
+  await api(e,{action:"import",rows:inputs,ai:true});
+  let calls=0;
+  t.mock.method(globalThis,"fetch",async()=>{
+    if(++calls===8)return new Response(null,{status:429});
+    return Response.json({choices:[{message:{content:JSON.stringify({cards:[example]})}}]});
+  });
+  await worker.scheduled(null,e);
+  assert.equal(calls,6);
+  await worker.scheduled(null,e);
+  assert.equal(calls,8);
+  const items=(await state(e)).items;
+  assert.equal(items[7].status,"failed");
+  assert.equal(items[8].status,"queued");
+});

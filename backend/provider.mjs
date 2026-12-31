@@ -65,7 +65,7 @@ export function createChat(config, send = fetch) {
   return async (messages) => {
     const res = await send(config.url, {
       method: "POST",
-      redirect: "error",
+      redirect: "manual",
       signal: AbortSignal.timeout(90000),
       headers,
       body: JSON.stringify({

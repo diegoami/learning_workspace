@@ -32,7 +32,8 @@ async function oauth(req, env, url) {
       ? url.origin + "/study/"
       : (env.ORIGIN || url.origin) + env.APP_PATH,
     callback = url.origin + "/callback";
-  if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET)
+  const clientSecret = env.GITHUB_CLIENT_SECRET || env.GITHUB_SECRET_ID;
+  if (!env.GITHUB_CLIENT_ID || !clientSecret)
     return redirect(home + "#setup");
   const params = url.searchParams;
   if (url.pathname === "/login") {
@@ -86,7 +87,7 @@ async function oauth(req, env, url) {
     headers,
     body: new URLSearchParams({
       client_id: env.GITHUB_CLIENT_ID,
-      client_secret: env.GITHUB_CLIENT_SECRET,
+      client_secret: clientSecret,
       redirect_uri: callback,
       code: params.get("code"),
       code_verifier: verifier,
@@ -114,7 +115,10 @@ async function oauth(req, env, url) {
 // Append-only reviews. Authentication happens before any D1 operation.
 export default {
   async scheduled(_, env) {
-    await processQueue(env);
+    const stop = Date.now() + 45000;
+    for (let n = 0; n < 6 && Date.now() < stop; n++) {
+      if (!(await processQueue(env))) break;
+    }
   },
   async fetch(req, env, ctx) {
     const origin = req.headers.get("Origin");
