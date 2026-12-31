@@ -1,4 +1,6 @@
 # Learning workspace
+**[Reading desk web app](STUDY.md)** · Run `npm ci` and `npm start` with Node.js 24+ for Sources, Queue, Inbox, Practice and Progress.
+
 
 ## Kindle highlights
 

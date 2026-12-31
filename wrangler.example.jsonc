@@ -1,0 +1,7 @@
+{
+ "name":"reading-desk","main":"dist/worker.mjs","compatibility_date":"2026-03-01",
+ "compatibility_flags":["nodejs_compat"],
+ "vars":{"GITHUB_USER_ID":"REPLACE","GITHUB_CLIENT_ID":"REPLACE","LLM_PROVIDER":"manual"},
+ "d1_databases":[{"binding":"DB","database_name":"reading-desk","database_id":"REPLACE"}],
+ "triggers":{"crons":["* * * * *"]}
+}
